@@ -1,44 +1,502 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%230b0b14'/%3E%3Cpath d='M30 35 L50 50 L30 65' stroke='%23a78bfa' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='58' y='58' width='18' height='8' fill='%23ec4899' rx='3'/%3E%3C/svg%3E" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Bhuvan V Kunte — Full Stack Developer based in Bangalore. Building scalable web applications with React, Java, and modern tools."
-    />
-    <meta name="author" content="Bhuvan V Kunte" />
-    <meta name="theme-color" content="#050508" />
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4f1">
+  <meta name="description" content="Bhuvan V Kunte — Software Developer building useful web applications with Java, JavaScript and MySQL in Bangalore, India.">
+  <meta name="author" content="Bhuvan V Kunte">
+  <meta property="og:title" content="Bhuvan V Kunte — Software Developer">
+  <meta property="og:description" content="A personal profile card for Bhuvan V Kunte, Software Developer.">
+  <title>Bhuvan V Kunte — Software Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f1f3f0;
+      --card: #ffffff;
+      --ink: #17231d;
+      --muted: #718077;
+      --line: #e3e9e4;
+      --accent: #217753;
+      --accent-strong: #185b3f;
+      --accent-soft: #e9f3ec;
+      --rail: #16261e;
+      --rail-muted: #b5c6bb;
+      --shadow: 0 28px 90px rgba(23, 42, 31, .13);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101713;
+      --card: #17211b;
+      --ink: #edf3ee;
+      --muted: #a5b2a9;
+      --line: #303e34;
+      --accent: #87d0a3;
+      --accent-strong: #a6e0b9;
+      --accent-soft: #243a2d;
+      --rail: #0d1711;
+      --rail-muted: #bdcbbf;
+      --shadow: 0 28px 90px rgba(0, 0, 0, .32);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; min-height: 100%; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 40px 24px;
+      background:
+        radial-gradient(ellipse at 18% 12%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 32%),
+        radial-gradient(ellipse at 85% 88%, rgba(194, 164, 111, .12), transparent 30%),
+        var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+      opacity: .17;
+      background-image: radial-gradient(var(--muted) .6px, transparent .6px);
+      background-size: 21px 21px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .page-shell { width: min(100%, 970px); margin-inline: auto; animation: arrive .65s ease both; }
+    .topline { display: flex; align-items: center; justify-content: space-between; margin: 0 0 15px; padding: 0 5px; }
+    .wordmark { display: flex; align-items: center; gap: 9px; color: var(--muted); font: 650 10px/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; }
+    .wordmark-mark { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 7px; background: var(--accent); color: #fff; font: 800 9px/1 ui-sans-serif, sans-serif; letter-spacing: -.04em; }
+    .theme-toggle { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink); box-shadow: 0 5px 16px rgba(15, 40, 25, .05); cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .theme-toggle:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .theme-icon { font-size: 18px; line-height: 1; }
+    .profile-card { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(260px, 34%) minmax(0, 1fr); overflow: hidden; border: 1px solid color-mix(in srgb, var(--line) 75%, transparent); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+    .profile-rail { min-height: 620px; position: relative; display: flex; flex-direction: column; align-items: center; padding: 45px 30px 30px; overflow: hidden; background: var(--rail); color: #f4f8f4; text-align: center; }
+    .profile-rail::before, .profile-rail::after { position: absolute; width: 260px; height: 260px; border: 1px solid rgba(169, 218, 184, .15); border-radius: 50%; content: ""; pointer-events: none; }
+    .profile-rail::before { top: -120px; left: -130px; }
+    .profile-rail::after { right: -145px; bottom: -115px; width: 300px; height: 300px; }
+    .rail-kicker { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 31px; color: var(--rail-muted); font: 600 9px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: #83d8a2; box-shadow: 0 0 0 4px rgba(131, 216, 162, .13); }
+    .avatar-wrap { position: relative; width: 172px; aspect-ratio: 1; display: grid; place-items: center; margin: 0 auto 22px; }
+    .avatar-orbit { position: absolute; inset: 0; border: 1px solid rgba(158, 211, 174, .4); border-radius: 50%; transform: rotate(-20deg) scaleX(.88); }
+    .avatar-orbit::after { position: absolute; inset: 12px -8px -4px 16px; border: 1px solid rgba(216, 185, 133, .47); border-radius: 50%; content: ""; transform: rotate(33deg); }
+    .avatar { width: 132px; height: 132px; position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; background: radial-gradient(circle at 30% 24%, #82b493, #35674b 66%, #244c36); color: #f5fff7; font-size: 38px; font-weight: 760; letter-spacing: -.1em; text-indent: -.1em; box-shadow: 0 20px 45px rgba(0,0,0,.27), inset 0 1px 0 rgba(255,255,255,.2); }
+    .avatar-photo { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; object-position: center 24%; }
+    .avatar-initials[hidden] { display: none; }
+    .rail-name { position: relative; margin: 0; font-size: 25px; line-height: 1.15; font-weight: 670; letter-spacing: -.055em; }
+    .rail-role { margin: 8px 0 0; color: #a9d8b8; font-size: 12px; font-weight: 550; letter-spacing: .025em; }
+    .rail-rule { width: 38px; height: 2px; margin: 24px auto 19px; border-radius: 2px; background: #77bf91; }
+    .rail-description { max-width: 220px; margin: 0; color: var(--rail-muted); font-size: 11px; line-height: 1.85; }
+    .rail-achievements { width: 100%; position: relative; margin-top: 22px; text-align: left; }
+    .rail-achievement-title { margin: 0 0 8px; color: var(--rail-muted); font: 600 8px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .13em; text-transform: uppercase; }
+    .achievement-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .achievement-card { min-width: 0; padding: 10px 9px; border: 1px solid rgba(220, 240, 224, .13); border-radius: 8px; background: rgba(255, 255, 255, .055); }
+    .achievement-card strong { display: block; color: #a9d8b8; font-size: 11px; line-height: 1.3; }
+    .achievement-card span { display: block; margin-top: 4px; color: var(--rail-muted); font-size: 8px; line-height: 1.4; }
+    .rail-soft-skills { position: relative; margin-top: 15px; text-align: left; }
+    .soft-skill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .soft-skill { padding: 6px 8px; border: 1px solid rgba(220, 240, 224, .14); border-radius: 999px; color: var(--rail-muted); font-size: 8px; line-height: 1.2; }
+    .rail-location { position: relative; display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 28px; color: var(--rail-muted); font-size: 10px; }
+    .location-icon { color: #9ed9ae; font-size: 13px; }
+    .profile-main { min-width: 0; padding: 45px clamp(28px, 5vw, 58px) 37px; }
+    .main-eyebrow { margin: 0 0 12px; color: var(--accent); font: 650 9px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(34px, 4.2vw, 49px); font-weight: 690; line-height: 1.05; letter-spacing: -.07em; }
+    .headline { margin: 11px 0 18px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .headline strong { color: var(--accent); font-weight: 630; }
+    .intro { max-width: 520px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .trace-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .trace-title { margin: 0; color: var(--ink); font: 650 8px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .trace-caption { color: var(--muted); font-size: 8px; }
+    .trace-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .trace-step { min-width: 0; position: relative; padding: 10px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); opacity: .58; transform: translateY(0); transition: opacity .25s ease, transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .trace-step:not(:last-child)::after { position: absolute; top: 50%; right: -8px; z-index: 2; width: 8px; height: 1px; background: var(--muted); content: ""; }
+    .trace-step.is-active { opacity: 1; transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 5px 15px rgba(25, 70, 42, .1); }
+    .trace-step.is-done { opacity: .82; border-color: color-mix(in srgb, var(--accent) 42%, var(--line)); }
+    .trace-step-index { display: block; margin-bottom: 7px; color: var(--accent); font: 8px/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .trace-step strong { display: block; color: var(--ink); font-size: 9px; line-height: 1.3; }
+    .trace-step small { display: block; margin-top: 4px; color: var(--muted); font-size: 8px; line-height: 1.45; }
+    .trace-controls { display: flex; align-items: center; gap: 10px; margin-top: 11px; }
+    .trace-run { min-height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--accent); font-size: 9px; font-weight: 680; cursor: pointer; }
+    .trace-run:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .trace-status { min-height: 1em; margin: 0; color: var(--muted); font-size: 8px; line-height: 1.5; }
+    .trace-disclaimer { margin: 9px 0 0; color: var(--muted); font-size: 8px; line-height: 1.5; }
+    .divider { height: 1px; margin: 27px 0 24px; border: 0; background: var(--line); }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 0 0 13px; font: 650 9px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .section-title::before { width: 16px; height: 2px; border-radius: 2px; background: var(--accent); content: ""; }
+    .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .skill { min-height: 76px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--card) 65%, var(--page)); transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease; }
+    .skill:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: var(--accent-soft); box-shadow: 0 9px 20px rgba(25, 70, 42, .08); }
+    .skill summary { min-height: 76px; display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 10px; padding: 13px 14px; cursor: pointer; list-style: none; }
+    .skill summary::-webkit-details-marker, .recruiter-summary summary::-webkit-details-marker { display: none; }
+    .skill summary::marker, .recruiter-summary summary::marker { content: ""; }
+    .skill[open] { border-color: var(--accent); }
+    .skill-proof { margin: 0; padding: 11px 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .skill-more { color: var(--accent); font: 8px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .recruiter-summary { margin-top: 13px; border: 1px solid var(--line); border-radius: 9px; background: color-mix(in srgb, var(--card) 65%, var(--page)); }
+    .recruiter-summary summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; color: var(--ink); font-size: 10px; font-weight: 680; cursor: pointer; list-style: none; }
+    .recruiter-summary summary::after { content: "+"; color: var(--accent); font-size: 17px; font-weight: 400; }
+    .recruiter-summary[open] summary::after { content: "−"; }
+    .recruiter-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 15px 15px; }
+    .recruiter-fact { padding: 11px; border-radius: 7px; background: var(--accent-soft); }
+    .recruiter-fact strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 10px; }
+    .recruiter-fact span { color: var(--muted); font-size: 9px; line-height: 1.55; }
+    .project-walkthroughs { grid-column: 1 / -1; margin-top: 0; }
+    .project-section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .project-section-head h2 { margin: 0; color: var(--ink); font-size: 13px; font-weight: 680; letter-spacing: -.025em; }
+    .project-section-head p { max-width: 230px; margin: 0; color: var(--muted); font-size: 8px; line-height: 1.5; text-align: right; }
+    .project-showcase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .project-evidence { min-width: 0; padding: 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+    .project-evidence-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .project-evidence-name { min-width: 0; }
+    .project-evidence-name strong { display: block; color: var(--ink); font-size: 10px; line-height: 1.4; }
+    .project-evidence-name span { display: block; margin-top: 4px; color: var(--muted); font-size: 8px; line-height: 1.45; }
+    .project-evidence-actions { display: flex; align-items: flex-start; flex: none; }
+    .project-repo-link, .project-trace-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--accent); font-size: 8px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .project-repo-link { text-decoration: underline; text-underline-offset: 3px; }
+    .project-trace-toggle:hover, .project-repo-link:hover { color: var(--accent-strong); }
+    .project-trace-toggle { width: 100%; min-height: 38px; justify-content: space-between; margin-top: 10px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 6px; background: var(--accent-soft); font-size: 9px; }
+    .trace-button-hint { color: var(--muted); font-size: 8px; font-weight: 500; }
+    .project-trace { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: color-mix(in srgb, var(--card) 65%, var(--page)); }
+    .project-trace[hidden] { display: none; }
+    .project-trace .trace-header { align-items: flex-start; flex-direction: column; gap: 3px; margin-bottom: 9px; }
+    .project-trace .trace-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .project-trace .trace-step:not(:last-child)::after { display: none; }
+    .project-trace .trace-step { padding: 8px 6px; }
+    .project-trace .trace-step-index { margin-bottom: 5px; }
+    .project-trace .trace-controls { align-items: flex-start; flex-direction: column; gap: 6px; }
+    .project-trace .trace-disclaimer { margin-top: 6px; }
+    .proof-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .proof-link { color: var(--accent); font-size: 9px; font-weight: 680; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+    .proof-link:hover { text-decoration-color: currentColor; }
+    .skill-number { color: var(--muted); font: 9px/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .skill-name { font-size: 12px; font-weight: 650; letter-spacing: -.02em; }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .email-purpose { min-height: 44px; padding: 0 30px 0 12px; border: 1px solid var(--line); border-radius: 8px; appearance: none; background: var(--card); color: var(--ink); font-size: 10px; cursor: pointer; }
+    .contact-button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font-size: 10px; font-weight: 680; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    .contact-button:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 18px rgba(24, 91, 63, .1); }
+    .contact-button.primary { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }
+    :root[data-theme="dark"] .contact-button.primary { color: #102017; }
+    .button-icon { color: var(--accent); font-size: 13px; }
+    .contact-button.primary .button-icon { color: inherit; }
+    .copy-status { min-height: 1.4em; margin: 9px 0 0; color: var(--accent); font-size: 10px; line-height: 1.5; }
+    .copy-status[data-error="true"] { color: #b04444; }
+    .copy-status[data-error="false"] { color: var(--accent); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .recruiter-summary summary span { color: var(--muted); font-size: 9px; font-weight: 450; }
+    .social-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
+    .social-link { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; font-weight: 620; transition: color .2s ease; }
+    .social-link:hover { color: var(--accent); }
+    .social-icon { width: 19px; height: 19px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); font-size: 9px; font-weight: 750; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 31px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted); font: 9px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .footer-status { display: inline-flex; align-items: center; gap: 7px; }
+    .footer-status::before { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); content: ""; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 780px) {
+      body { padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+      .profile-card { grid-template-columns: 1fr; border-radius: 19px; }
+      .profile-rail { min-height: 0; padding: 24px 23px 25px; }
+      .rail-kicker { align-self: center; margin-bottom: 20px; }
+      .avatar-wrap { width: 130px; margin-bottom: 15px; }
+      .avatar { width: 100px; height: 100px; font-size: 31px; }
+      .rail-name { font-size: 22px; }
+      .rail-role { margin-top: 6px; }
+      .rail-rule { margin: 17px auto 12px; }
+      .rail-location { margin-top: 0; padding-top: 15px; }
+      .profile-main { padding: 29px clamp(19px, 6vw, 34px) 25px; }
+      h1 { font-size: clamp(34px, 9vw, 43px); }
+      .headline { font-size: 13px; }
+      .project-showcase { grid-template-columns: 1fr; }
+      .project-section-head { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .project-section-head p { text-align: left; }
+      .trace-flow { grid-template-columns: 1fr; gap: 6px; }
+      .project-trace .trace-flow { grid-template-columns: 1fr; }
+      .trace-step { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 0 8px; padding: 8px 10px; }
+      .trace-step-index { grid-row: span 2; margin: 0; }
+      .trace-step small { margin-top: 2px; }
+      .trace-step:not(:last-child)::after { top: auto; right: auto; bottom: -7px; left: 21px; width: 1px; height: 7px; }
+      .divider { margin: 22px 0 19px; }
+      .card-footer { margin-top: 24px; }
+    }
+    @media (max-width: 390px) {
+      body { padding: max(17px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(17px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+      .profile-rail { padding-inline: 19px; }
+      .profile-main { padding-inline: 18px; }
+      .skills { gap: 7px; }
+      .skill { min-height: 72px; padding: 11px 10px; }
+      .skill-name { font-size: 11px; }
+      .contact-row { gap: 8px; }
+      .contact-button { padding-inline: 12px; }
+      .email-purpose { flex: 1 1 100%; }
+      .recruiter-content { grid-template-columns: 1fr; }
+      .rail-achievements, .achievement-grid, .soft-skill-list { min-width: 0; }
+      .contact-button, .email-purpose { min-height: 44px; }
+      .social-row { gap: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="topline">
+      <div class="wordmark"><span class="wordmark-mark" aria-hidden="true">BK</span><span>Personal profile</span></div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch color theme"><span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span></button>
+    </div>
+    <article class="profile-card" aria-labelledby="profile-name">
+      <aside class="profile-rail">
+        <div class="rail-kicker"><span class="availability-dot" aria-hidden="true"></span> Open to opportunities</div>
+        <div class="avatar-wrap" aria-label="Bhuvan V Kunte initials avatar">
+          <div class="avatar-orbit" aria-hidden="true"></div>
+          <div class="avatar"><span class="avatar-initials" id="avatar-initials" aria-hidden="true" hidden>BVK</span><img class="avatar-photo" id="avatar-photo" src="src/assets/profile.png" alt="Portrait of Bhuvan V Kunte"></div>
+        </div>
+        <p class="rail-name">Bhuvan V Kunte</p>
+        <p class="rail-role">Software Developer</p>
+        <div class="rail-rule" aria-hidden="true"></div>
+        <p class="rail-description">I build thoughtful, dependable software for real-world needs — from backend services to full-stack web applications.</p>
+        <div class="rail-achievements" role="group" aria-label="Achievements">
+          <p class="rail-achievement-title">Achievements</p>
+          <div class="achievement-grid">
+            <div class="achievement-card"><strong>Second Place</strong><span>Project Expo 2025</span></div>
+            <div class="achievement-card"><strong>Pull Shark</strong><span>GitHub achievement for merged pull requests</span></div>
+          </div>
+        </div>
+        <div class="rail-soft-skills" role="group" aria-label="Professional soft skills">
+          <p class="rail-achievement-title">How I work</p>
+          <div class="soft-skill-list"><span class="soft-skill">Problem-solving</span><span class="soft-skill">Communication</span><span class="soft-skill">Team collaboration</span></div>
+        </div>
+        <div class="rail-location"><span class="location-icon" aria-hidden="true">⌖</span><span>Bangalore, India</span></div>
+      </aside>
+      <section class="profile-main" aria-label="Profile details">
+        <p class="main-eyebrow">Hello, I’m</p>
+        <h1 id="profile-name">Bhuvan V Kunte</h1>
+        <p class="headline"><strong>Software Developer</strong> · Java &amp; Full-Stack Development</p>
+        <p class="intro">I’m a Software Developer with a B.E. in Information Science and Engineering who enjoys turning real-world needs into useful, reliable web applications. I work across Java, JavaScript and MySQL, with a particular interest in thoughtful APIs, clean data design and responsive user experiences.</p>
+        <hr class="divider">
+        <h2 class="section-title">Technical skills</h2>
+        <div class="skills" aria-label="Three technical skills">
+          <details class="skill"><summary><span class="skill-number">01 / BACKEND</span><span class="skill-name">Java</span><span class="skill-more">View project proof +</span></summary><p class="skill-proof">Used in the Job Portal backend and the Fashion Store application, including Java Servlets.</p></details>
+          <details class="skill"><summary><span class="skill-number">02 / LANGUAGE</span><span class="skill-name">JavaScript</span><span class="skill-more">View project proof +</span></summary><p class="skill-proof">Used to build responsive storefront experiences and interactive frontend behavior.</p></details>
+          <details class="skill"><summary><span class="skill-number">03 / DATABASE</span><span class="skill-name">MySQL</span><span class="skill-more">View project proof +</span></summary><p class="skill-proof">Used with Hibernate/JPA for the Job Portal and JDBC for the Fashion Store database.</p></details>
+        </div>
+        <details class="recruiter-summary">
+          <summary>Recruiter snapshot <span>Experience, project links &amp; walkthroughs</span></summary>
+          <div class="recruiter-content">
+            <div class="recruiter-fact"><strong>Tap Academy · AI Software Developer Intern</strong><span>Full-stack applications, REST APIs, GitHub Actions CI/CD and Agile collaboration.</span></div>
+            <div class="recruiter-fact"><strong>B.E. · Information Science &amp; Engineering</strong><span>Jain Institute of Technology · 2022–2026.</span></div>
+            <section class="project-walkthroughs" aria-labelledby="project-walkthrough-title">
+              <div class="project-section-head"><h2 id="project-walkthrough-title">Explore my projects</h2><p>Choose “See how it works” to follow a request through each project.</p></div>
+              <div class="project-showcase" aria-label="Featured projects">
+                <article class="project-evidence">
+                  <div class="project-evidence-head"><div class="project-evidence-name"><strong>Job Portal Application</strong><span>15+ REST endpoints · 100+ simulated accounts</span></div><div class="project-evidence-actions"><a class="project-repo-link" href="https://github.com/bhuvanvkunte-ux/job-portal-frontend" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a></div></div>
+                  <button class="project-trace-toggle" type="button" aria-expanded="false" aria-controls="job-portal-trace"><span>See how it works</span><span class="trace-button-hint">4-step application flow ↓</span></button>
+                  <div class="project-trace" id="job-portal-trace" hidden><div class="trace-header"><p class="trace-title">Job Portal request flow</p><span class="trace-caption">React · Spring Security · MySQL</span></div><div class="trace-flow" aria-label="Job application request flow"><div class="trace-step"><span class="trace-step-index">01</span><strong>Candidate</strong><small>Applies to a job</small></div><div class="trace-step"><span class="trace-step-index">02</span><strong>React UI</strong><small>Sends an application request</small></div><div class="trace-step"><span class="trace-step-index">03</span><strong>Secure API</strong><small>Spring Security + JWT</small></div><div class="trace-step"><span class="trace-step-index">04</span><strong>Java + MySQL</strong><small>Hibernate/JPA stores the application</small></div></div><div class="trace-controls"><button class="trace-run" type="button">Run trace</button><p class="trace-status" role="status" aria-live="polite">Follow one application from UI to database.</p></div><p class="trace-disclaimer">Illustrative architecture sketch; it does not connect to a live backend.</p></div>
+                </article>
+                <article class="project-evidence">
+                  <div class="project-evidence-head"><div class="project-evidence-name"><strong>Fashion Store E-Commerce</strong><span>50+ products · cart and order management</span></div><div class="project-evidence-actions"><a class="project-repo-link" href="https://github.com/bhuvanvkunte-ux/FashionStore" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a></div></div>
+                  <button class="project-trace-toggle" type="button" aria-expanded="false" aria-controls="fashion-store-trace"><span>See how it works</span><span class="trace-button-hint">4-step shopping flow ↓</span></button>
+                  <div class="project-trace" id="fashion-store-trace" hidden><div class="trace-header"><p class="trace-title">Fashion Store shopping flow</p><span class="trace-caption">JSP · Servlets · JDBC</span></div><div class="trace-flow" aria-label="Shopping and order request flow"><div class="trace-step"><span class="trace-step-index">01</span><strong>Shopper</strong><small>Selects a product</small></div><div class="trace-step"><span class="trace-step-index">02</span><strong>Storefront</strong><small>JSP + JavaScript cart</small></div><div class="trace-step"><span class="trace-step-index">03</span><strong>Java Servlet</strong><small>Session controls user actions</small></div><div class="trace-step"><span class="trace-step-index">04</span><strong>JDBC + MySQL</strong><small>Order data is stored</small></div></div><div class="trace-controls"><button class="trace-run" type="button">Run trace</button><p class="trace-status" role="status" aria-live="polite">Follow a shopping action to the database.</p></div><p class="trace-disclaimer">Illustrative architecture sketch; it does not connect to a live backend.</p></div>
+                </article>
+              </div>
+            </section>
+            <div class="recruiter-fact"><strong>Merged open-source pull requests</strong><span>Explore the contributions directly:</span><div class="proof-links"><a class="proof-link" href="https://github.com/dmitriy-iliyov/spring-idempotency/pull/62" target="_blank" rel="noopener noreferrer">Spring Idempotency #62 ↗</a><a class="proof-link" href="https://github.com/MSKazemi/yazses/pull/956" target="_blank" rel="noopener noreferrer">YazSes #956 ↗</a></div></div>
+          </div>
+        </details>
+        <hr class="divider">
+        <h2 class="section-title">Let’s connect</h2>
+        <div class="contact-row">
+          <label class="sr-only" for="email-purpose">Choose why you are contacting Bhuvan</label>
+          <select class="email-purpose" id="email-purpose" aria-label="Choose email purpose"><option value="job">Job opportunity</option><option value="collaboration">Project collaboration</option><option value="other">Other</option></select>
+          <a class="contact-button primary" id="email-link" href="mailto:bhuvanvkunte@gmail.com?subject=Software%20Developer%20opportunity"><span class="button-icon" aria-hidden="true">✉</span>Email me</a>
+          <a class="contact-button" href="resume.pdf" target="_blank" rel="noopener noreferrer"><span class="button-icon" aria-hidden="true">↗</span>View résumé</a>
+          <button class="contact-button" id="copy-email" type="button"><span class="button-icon" aria-hidden="true">⧉</span>Copy email</button>
+          <button class="contact-button" id="save-contact" type="button"><span class="button-icon" aria-hidden="true">↓</span>Save contact</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        <p class="copy-status" id="contact-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        <div class="social-row" aria-label="Social profiles">
+          <a class="social-link" href="https://github.com/bhuvanvkunte-ux" target="_blank" rel="noopener noreferrer"><span class="social-icon" aria-hidden="true">GH</span>GitHub <span aria-hidden="true">↗</span></a>
+          <a class="social-link" href="https://linkedin.com/in/bhuvanvkunte" target="_blank" rel="noopener noreferrer"><span class="social-icon" aria-hidden="true">in</span>LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="card-footer"><span class="footer-status">Available for opportunities</span><span>Software · People · Purpose</span></div>
+      </section>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const avatarPhoto = document.getElementById('avatar-photo');
+      const avatarInitials = document.getElementById('avatar-initials');
+      const copyButton = document.getElementById('copy-email');
+      const copyStatus = document.getElementById('copy-status');
+      const contactStatus = document.getElementById('contact-status');
+      const saveContact = document.getElementById('save-contact');
+      const emailPurpose = document.getElementById('email-purpose');
+      const emailLink = document.getElementById('email-link');
+      const projectTraceToggles = [...document.querySelectorAll('.project-trace-toggle')];
+      let copyTimer;
+      let contactTimer;
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Bhuvan V Kunte | Full Stack Developer" />
-    <meta
-      property="og:description"
-      content="Full Stack Developer portfolio — React, Java, Spring Boot, and modern web technologies."
-    />
-    <meta property="og:locale" content="en_IN" />
+      avatarPhoto.addEventListener('error', () => {
+        avatarPhoto.hidden = true;
+        avatarInitials.hidden = false;
+        avatarPhoto.parentElement.setAttribute('role', 'img');
+        avatarPhoto.parentElement.setAttribute('aria-label', 'Bhuvan V Kunte initials avatar');
+      });
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Bhuvan V Kunte | Full Stack Developer" />
-    <meta
-      name="twitter:description"
-      content="Full Stack Developer portfolio — React, Java, Spring Boot, and modern web technologies."
-    />
+      function preferredTheme() {
+        try {
+          const saved = localStorage.getItem('profile-card-theme');
+          if (saved === 'light' || saved === 'dark') return saved;
+        } catch { /* Continue with the device preference when storage is unavailable. */ }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
 
-    <title>Bhuvan V Kunte | Full Stack Developer</title>
+      function applyTheme(theme) {
+        const dark = theme === 'dark';
+        root.dataset.theme = theme;
+        button.setAttribute('aria-pressed', String(dark));
+        button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+        button.title = `Switch to ${dark ? 'light' : 'dark'} theme`;
+        icon.textContent = dark ? '☀' : '☾';
+        themeColor.content = dark ? '#101713' : '#f1f3f0';
+      }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+      applyTheme(preferredTheme());
+      button.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try { localStorage.setItem('profile-card-theme', nextTheme); } catch { /* Theme still switches for this page view. */ }
+      });
+
+      const emailDrafts = {
+        job: ['Software Developer opportunity', 'Hello Bhuvan,\n\nI’m reaching out regarding a Software Developer opportunity.\n\nRegards,\n[Your name]'],
+        collaboration: ['Project collaboration', 'Hello Bhuvan,\n\nI’d like to discuss a project collaboration.\n\nRegards,\n[Your name]'],
+        other: ['Hello Bhuvan', 'Hello Bhuvan,\n\nI’m reaching out about…\n\nRegards,\n[Your name]']
+      };
+      function updateEmailDraft() {
+        const [subject, body] = emailDrafts[emailPurpose.value] || emailDrafts.other;
+        emailLink.href = `mailto:bhuvanvkunte@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+      emailPurpose.addEventListener('change', updateEmailDraft);
+      updateEmailDraft();
+
+      projectTraceToggles.forEach(toggle => {
+        const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+        const runButton = panel.querySelector('.trace-run');
+        const status = panel.querySelector('.trace-status');
+        const steps = [...panel.querySelectorAll('.trace-step')];
+        let timer;
+
+        toggle.addEventListener('click', () => {
+          const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded', String(expanded));
+          panel.hidden = !expanded;
+          if (!expanded && timer) {
+            window.clearTimeout(timer);
+            status.textContent = 'Trace paused. Run it again when you’re ready.';
+            timer = undefined;
+          }
+        });
+        runButton.addEventListener('click', () => {
+          window.clearTimeout(timer);
+          steps.forEach(step => {
+            step.classList.remove('is-active', 'is-done');
+            step.removeAttribute('aria-current');
+          });
+          runButton.textContent = 'Tracing…';
+          let index = 0;
+          const advance = () => {
+            if (index > 0) {
+              steps[index - 1].classList.remove('is-active');
+              steps[index - 1].classList.add('is-done');
+              steps[index - 1].removeAttribute('aria-current');
+            }
+            if (index >= steps.length) {
+              status.textContent = 'Trace complete: the flow reaches its database layer.';
+              runButton.textContent = 'Run again';
+              timer = undefined;
+              return;
+            }
+            const label = steps[index].querySelector('strong').textContent;
+            const description = steps[index].querySelector('small').textContent;
+            steps[index].classList.add('is-active');
+            steps[index].setAttribute('aria-current', 'step');
+            status.textContent = `${label}: ${description}.`;
+            index++;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            timer = window.setTimeout(advance, reduced ? 100 : 620);
+          };
+          advance();
+        });
+      });
+
+      saveContact.addEventListener('click', () => {
+        const vCard = [
+          'BEGIN:VCARD', 'VERSION:3.0', 'N:Kunte;Bhuvan;V;;;', 'FN:Bhuvan V Kunte',
+          'TITLE:Software Developer', 'TEL;TYPE=CELL:+916360889485',
+          'EMAIL;TYPE=INTERNET:bhuvanvkunte@gmail.com',
+          'URL;TYPE=GitHub:https://github.com/bhuvanvkunte-ux',
+          'URL;TYPE=LinkedIn:https://linkedin.com/in/bhuvanvkunte', 'END:VCARD'
+        ].join('\r\n');
+        const file = new Blob([vCard], { type: 'text/vcard;charset=utf-8' });
+        const fileUrl = URL.createObjectURL(file);
+        const download = document.createElement('a');
+        download.href = fileUrl;
+        download.download = 'Bhuvan-V-Kunte.vcf';
+        document.body.appendChild(download);
+        download.click();
+        download.remove();
+        window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
+        contactStatus.textContent = 'Contact card downloaded. Open the .vcf file to save it to your contacts.';
+        contactStatus.hidden = false;
+        window.clearTimeout(contactTimer);
+        contactTimer = window.setTimeout(() => { contactStatus.hidden = true; }, 6000);
+      });
+
+      copyButton.addEventListener('click', async () => {
+        const address = 'bhuvanvkunte@gmail.com';
+        let copied = false;
+        window.clearTimeout(copyTimer);
+        copyStatus.textContent = '';
+        copyStatus.removeAttribute('data-error');
+        copyStatus.hidden = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(address);
+            copied = true;
+          }
+        } catch { /* Try the local-page-compatible copy fallback below. */ }
+        if (!copied) {
+          const field = document.createElement('textarea');
+          field.value = address;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.left = '-9999px';
+          document.body.appendChild(field);
+          field.select();
+          try { copied = document.execCommand('copy'); } catch { copied = false; }
+          field.remove();
+        }
+        if (copied) copyStatus.textContent = 'Email copied successfully!';
+        else {
+          copyStatus.dataset.error = 'true';
+          copyStatus.textContent = `Could not copy automatically. Please copy: ${address}`;
+        }
+        if (copied) copyTimer = window.setTimeout(() => {
+          copyStatus.textContent = '';
+          copyStatus.hidden = true;
+        }, 3200);
+      });
+    })();
+  </script>
+</body>
 </html>
